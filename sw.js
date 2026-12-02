@@ -1,5 +1,5 @@
 // Service worker: يخلّي التطبيق يشتغل أوفلاين بعد أول فتحة
-const CACHE = "yam-v5";
+const CACHE = "yam-v6";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./nt-svd.json", "./nt-web.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./app-store-badge-ar.svg", "./app-store-badge-en.svg"];
 
 self.addEventListener("install", (e) => {

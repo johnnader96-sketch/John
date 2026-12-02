@@ -151,6 +151,19 @@ body.noscroll{overflow:hidden}
 .as-store img{display:block;height:56px;width:auto}
 .as-later{margin-top:10px;width:100%;border:0;background:transparent;color:var(--mut);font:inherit;font-weight:800;font-size:14px;padding:8px;cursor:pointer}
 .as-x:focus-visible,.as-store:focus-visible,.as-later:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.as-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;justify-content:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--card) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1.5px solid var(--pri);box-shadow:0 -8px 28px rgba(0,0,0,.22)}
+.as-bar.show{display:flex}
+.as-bar-in{display:flex;align-items:center;gap:10px;width:100%;max-width:560px}
+.as-bar-ic{width:42px;height:42px;border-radius:11px;flex:none}
+.as-bar-tx{flex:1;min-width:0;line-height:1.35}
+.as-bar-tx b{display:block;font-size:14px;font-weight:900}
+.as-bar-tx span{display:block;font-size:12px;color:var(--mut);font-weight:700}
+.as-bar a{flex:none;border-radius:9px}
+.as-bar a img{display:block;height:40px;width:auto}
+.as-bar a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@keyframes as-pulse{0%,62%,100%{transform:none}70%{transform:scale(1.08) rotate(-3deg)}78%{transform:scale(1.08) rotate(3deg)}86%{transform:scale(1.08) rotate(-2deg)}94%{transform:scale(1.03)}}
+.as-store,.as-bar a{animation:as-pulse 2.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.as-store,.as-bar a{animation:none}}
 </style>
 </head>
 <body>
@@ -266,6 +279,13 @@ body.noscroll{overflow:hidden}
     </div>
   </div>
 </div>
+<div class="as-bar" id="as-bar" role="region" aria-labelledby="as-bt">
+  <div class="as-bar-in">
+    <img class="as-bar-ic" src="icon-192.png" alt="" width="42" height="42">
+    <div class="as-bar-tx"><b id="as-bt"></b><span id="as-bs"></span></div>
+    <a id="as-bgo" href="https://apps.apple.com/eg/app/love-is-born-bible/id6840554989" target="_blank" rel="noopener"><img id="as-bimg" src="app-store-badge-ar.svg" alt="" height="40"></a>
+  </div>
+</div>
 <script>
 var B=[["متى",28],["مرقس",16],["لوقا",24],["يوحنا",21],["أعمال الرسل",28],["رومية",16],["١ كورنثوس",16],["٢ كورنثوس",13],["غلاطية",6],["أفسس",6],["فيلبي",4],["كولوسي",4],["١ تسالونيكي",5],["٢ تسالونيكي",3],["١ تيموثاوس",6],["٢ تيموثاوس",4],["تيطس",3],["فليمون",1],["العبرانيين",13],["يعقوب",5],["١ بطرس",5],["٢ بطرس",3],["١ يوحنا",5],["٢ يوحنا",1],["٣ يوحنا",1],["يهوذا",1],["رؤيا يوحنا",22]];
 var B_EN=["Matthew","Mark","Luke","John","Acts","Romans","1 Corinthians","2 Corinthians","Galatians","Ephesians","Philippians","Colossians","1 Thessalonians","2 Thessalonians","1 Timothy","2 Timothy","Titus","Philemon","Hebrews","James","1 Peter","2 Peter","1 John","2 John","3 John","Jude","Revelation"];
@@ -303,7 +323,7 @@ var T={
   errMsg:"تعذّر تحميل النص. تأكد من الاتصال بالإنترنت أول مرة ثم حاول مجددًا.",retry:"إعادة المحاولة",
   prevCh:"الأصحاح السابق",nextCh:"الأصحاح التالي",doneCh:"✅ خلصت قراية اليوم",closeCh:"إغلاق",
   src:"الكتاب المقدس — الترجمة العربية (فان دايك)",
-  asBd:"جديد ✨",asT:"«الحب إتولد» بقى تطبيق على App Store 🎉",asP:"حمّل التطبيق على الآيفون والآيباد، واقرأ العهد الجديد كله في صوم الميلاد بسهولة أكتر.",asF:["📖 بيشتغل من غير إنترنت","⚡ أسرع","🆓 مجاني"],asGo:"حمّله من App Store",asL:"مش دلوقتي، كمّل في المتصفح",asX:"إغلاق"
+  asBd:"جديد ✨",asT:"«الحب إتولد» بقى تطبيق على App Store 🎉",asP:"حمّل التطبيق على الآيفون والآيباد، واقرأ العهد الجديد كله في صوم الميلاد بسهولة أكتر.",asF:["📖 بيشتغل من غير إنترنت","⚡ أسرع","🆓 مجاني"],asGo:"حمّله من App Store",asL:"مش دلوقتي، كمّل في المتصفح",asX:"إغلاق",asBarT:"«الحب إتولد» على App Store",asBarS:"أسرع، ومجاني، وبيشتغل من غير إنترنت"
  },
  en:{
   dir:"ltr",locale:"en-US",title:"Love Is Born 👶❤️",langBtn:"🌐 عربي",langAria:"التبديل إلى العربية",
@@ -336,7 +356,7 @@ var T={
   errMsg:"Could not load the text. Check your internet connection for the first load and try again.",retry:"Retry",
   prevCh:"Previous Chapter",nextCh:"Next Chapter",doneCh:"✅ Done for today",closeCh:"Close",
   src:"The Holy Bible — World English Bible (WEB)",
-  asBd:"New ✨",asT:"Love Is Born is now on the App Store 🎉",asP:"Get the app on your iPhone and iPad and read the whole New Testament this Nativity Fast, even more easily.",asF:["📖 Works offline","⚡ Faster","🆓 Free"],asGo:"Download on the App Store",asL:"Not now, continue in browser",asX:"Close"
+  asBd:"New ✨",asT:"Love Is Born is now on the App Store 🎉",asP:"Get the app on your iPhone and iPad and read the whole New Testament this Nativity Fast, even more easily.",asF:["📖 Works offline","⚡ Faster","🆓 Free"],asGo:"Download on the App Store",asL:"Not now, continue in browser",asX:"Close",asBarT:"Love Is Born on the App Store",asBarS:"Faster, free, and works offline"
  }
 };
 var lang="ar";
@@ -407,7 +427,8 @@ function render(){
   var f=c==b[1];h+='<div class="chip'+(f?" full":"")+'"><em style="width:'+Math.round(c/b[1]*100)+'%"></em><span>'+bkName(bi)+(f?" ✓":"")+'</span></div>'});
  $("bk").innerHTML=h;
 }
-$("mk").onclick=function(){var i=done.indexOf(cur);if(i>-1)done.splice(i,1);else{done.push(cur);if(cur<D-1&&cur==td)cur++}save();render()};
+$("mk").onclick=function(){var i=done.indexOf(cur);if(i>-1)done.splice(i,1);else{done.push(cur);if(cur<D-1&&cur==td)cur++;onMarkedDone()}save();render()};
+var onMarkedDone=function(){};
 $("pv").onclick=function(){if(cur>0){cur--;render()}};
 $("nx").onclick=function(){if(cur<D-1){cur++;render()}};
 $("gr").onclick=function(e){var t=e.target.closest(".tile");if(t){cur=+t.dataset.i;render();window.scrollTo(0,0)}};
@@ -535,15 +556,20 @@ var renderInstModal=function(){},closeInstModal=function(){};
 })();
 applyLang();render();renderInstModal();
 var asM=$("as-m");
-function renderAs(){var t=T[lang];$("as-bd").textContent=t.asBd;$("as-t").textContent=t.asT;$("as-p").textContent=t.asP;$("as-f").innerHTML=t.asF.map(function(f){return "<li>"+f+"</li>"}).join("");$("as-img").alt=t.asGo;$("as-img").src=lang=="en"?"app-store-badge-en.svg":"app-store-badge-ar.svg";$("as-l").textContent=t.asL;$("as-x").setAttribute("aria-label",t.asX)}
-function openAs(){renderAs();asM.classList.add("open");document.body.classList.add("noscroll");setTimeout(function(){$("as-c").focus({preventScroll:true})},50)}
-function closeAs(){asM.classList.remove("open");if(!$("rdr").classList.contains("open")&&!$("inst-m").classList.contains("open"))document.body.classList.remove("noscroll")}
+function renderAs(){var t=T[lang];$("as-bd").textContent=t.asBd;$("as-t").textContent=t.asT;$("as-p").textContent=t.asP;$("as-f").innerHTML=t.asF.map(function(f){return "<li>"+f+"</li>"}).join("");$("as-img").alt=t.asGo;$("as-img").src=lang=="en"?"app-store-badge-en.svg":"app-store-badge-ar.svg";$("as-l").textContent=t.asL;$("as-x").setAttribute("aria-label",t.asX);$("as-bt").textContent=t.asBarT;$("as-bs").textContent=t.asBarS;$("as-bimg").alt=t.asGo;$("as-bimg").src=$("as-img").src}
+function openAs(){renderAs();$("as-bar").classList.remove("show");asM.classList.add("open");document.body.classList.add("noscroll");setTimeout(function(){$("as-c").focus({preventScroll:true})},50)}
+function closeAs(){asM.classList.remove("open");$("as-bar").classList.add("show");if(!$("rdr").classList.contains("open")&&!$("inst-m").classList.contains("open"))document.body.classList.remove("noscroll")}
 $("as-x").onclick=closeAs;$("as-l").onclick=closeAs;$("as-go").addEventListener("click",closeAs);
 asM.onclick=function(e){if(e.target===asM)closeAs()};
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&asM.classList.contains("open"))closeAs()});
 $("lang-btn").addEventListener("click",renderAs);
 var asUA=navigator.userAgent||"";
-if(/iPad|iPhone|iPod/.test(asUA)||(/Macintosh/.test(asUA)&&navigator.maxTouchPoints>1))openAs();
+var asApple=/iPad|iPhone|iPod/.test(asUA)||(/Macintosh/.test(asUA)&&navigator.maxTouchPoints>1);
+if(asApple){
+ openAs();
+ // Show the popup again every time a day is marked done (after the button turns green).
+ onMarkedDone=function(){setTimeout(openAs,700)};
+}
 if("serviceWorker" in navigator&&(location.protocol=="https:"||location.hostname=="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
