@@ -131,6 +131,26 @@ body.noscroll{overflow:hidden}
 .inst-pri:active{transform:scale(.98)}
 .inst-sec{width:100%;border:1px solid var(--line);border-radius:14px;padding:10px;font:inherit;font-weight:800;font-size:14px;background:var(--bg);color:var(--mut);cursor:pointer}
 .inst-pri:focus-visible,.inst-sec:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.as-m{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(12,10,32,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.as-m.open{display:flex}
+.as-card{outline:none;position:relative;width:100%;max-width:400px;overflow:hidden;background:var(--card);color:var(--ink);border-radius:28px;box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:center;animation:as-in .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes as-in{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.as-card{animation:none}}
+.as-top{position:relative;padding:28px 20px 46px;background:linear-gradient(160deg,#2A1F8F,#5B3DF5 70%,#8B6BFF);color:#fff}
+.as-top .as-dot{position:absolute;color:#FFE27A;font-size:12px;opacity:.85}
+.as-x{position:absolute;top:12px;inset-inline-end:12px;width:34px;height:34px;border:0;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font:inherit;font-size:15px;cursor:pointer}
+.as-badge{display:inline-block;background:var(--gold);color:#2b1a00;font-size:12px;font-weight:900;border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.as-top h3{margin:0;font-size:23px;font-weight:900;line-height:1.35}
+.as-icon{display:block;width:84px;height:84px;margin:-42px auto 0;border-radius:22px;border:4px solid var(--card);box-shadow:0 8px 20px rgba(0,0,0,.25);position:relative}
+.as-body{padding:12px 22px 22px}
+.as-body p{margin:0 0 14px;font-size:15px;color:var(--mut);line-height:1.7}
+.as-feats{list-style:none;margin:0 0 18px;padding:0;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.as-feats li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:800}
+.as-store{display:inline-block;border-radius:12px;transition:transform .15s}
+.as-store:active{transform:scale(.97)}
+.as-store img{display:block;height:56px;width:auto}
+.as-later{margin-top:10px;width:100%;border:0;background:transparent;color:var(--mut);font:inherit;font-weight:800;font-size:14px;padding:8px;cursor:pointer}
+.as-x:focus-visible,.as-store:focus-visible,.as-later:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -229,6 +249,23 @@ body.noscroll{overflow:hidden}
     <div class="inst-acts" id="inst-ma"></div>
   </div>
 </div>
+<div class="as-m" id="as-m" role="dialog" aria-modal="true" aria-labelledby="as-t">
+  <div class="as-card" id="as-c" tabindex="-1">
+    <div class="as-top">
+      <span class="as-dot" style="top:18px;inset-inline-start:22px">✦</span><span class="as-dot" style="top:54px;inset-inline-start:64px">✦</span><span class="as-dot" style="top:30px;inset-inline-end:70px">✦</span>
+      <button type="button" class="as-x" id="as-x">✕</button>
+      <div class="as-badge" id="as-bd"></div>
+      <h3 id="as-t"></h3>
+    </div>
+    <img class="as-icon" src="icon-192.png" alt="" width="84" height="84">
+    <div class="as-body">
+      <p id="as-p"></p>
+      <ul class="as-feats" id="as-f"></ul>
+      <a class="as-store" id="as-go" href="https://apps.apple.com/eg/app/love-is-born-bible/id6840554989" target="_blank" rel="noopener"><img id="as-img" src="app-store-badge-ar.svg" alt="" height="56"></a>
+      <button type="button" class="as-later" id="as-l"></button>
+    </div>
+  </div>
+</div>
 <script>
 var B=[["متى",28],["مرقس",16],["لوقا",24],["يوحنا",21],["أعمال الرسل",28],["رومية",16],["١ كورنثوس",16],["٢ كورنثوس",13],["غلاطية",6],["أفسس",6],["فيلبي",4],["كولوسي",4],["١ تسالونيكي",5],["٢ تسالونيكي",3],["١ تيموثاوس",6],["٢ تيموثاوس",4],["تيطس",3],["فليمون",1],["العبرانيين",13],["يعقوب",5],["١ بطرس",5],["٢ بطرس",3],["١ يوحنا",5],["٢ يوحنا",1],["٣ يوحنا",1],["يهوذا",1],["رؤيا يوحنا",22]];
 var B_EN=["Matthew","Mark","Luke","John","Acts","Romans","1 Corinthians","2 Corinthians","Galatians","Ephesians","Philippians","Colossians","1 Thessalonians","2 Thessalonians","1 Timothy","2 Timothy","Titus","Philemon","Hebrews","James","1 Peter","2 Peter","1 John","2 John","3 John","Jude","Revelation"];
@@ -265,7 +302,8 @@ var T={
   loading:"جاري تحميل نص الكتاب المقدس...",
   errMsg:"تعذّر تحميل النص. تأكد من الاتصال بالإنترنت أول مرة ثم حاول مجددًا.",retry:"إعادة المحاولة",
   prevCh:"الأصحاح السابق",nextCh:"الأصحاح التالي",doneCh:"✅ خلصت قراية اليوم",closeCh:"إغلاق",
-  src:"الكتاب المقدس — الترجمة العربية (فان دايك)"
+  src:"الكتاب المقدس — الترجمة العربية (فان دايك)",
+  asBd:"جديد ✨",asT:"«الحب إتولد» بقى تطبيق على App Store 🎉",asP:"حمّل التطبيق على الآيفون والآيباد، واقرأ العهد الجديد كله في صوم الميلاد بسهولة أكتر.",asF:["📖 بيشتغل من غير إنترنت","⚡ أسرع","🆓 مجاني"],asGo:"حمّله من App Store",asL:"مش دلوقتي، كمّل في المتصفح",asX:"إغلاق"
  },
  en:{
   dir:"ltr",locale:"en-US",title:"Love Is Born 👶❤️",langBtn:"🌐 عربي",langAria:"التبديل إلى العربية",
@@ -297,7 +335,8 @@ var T={
   loading:"Loading Bible text...",
   errMsg:"Could not load the text. Check your internet connection for the first load and try again.",retry:"Retry",
   prevCh:"Previous Chapter",nextCh:"Next Chapter",doneCh:"✅ Done for today",closeCh:"Close",
-  src:"The Holy Bible — World English Bible (WEB)"
+  src:"The Holy Bible — World English Bible (WEB)",
+  asBd:"New ✨",asT:"Love Is Born is now on the App Store 🎉",asP:"Get the app on your iPhone and iPad and read the whole New Testament this Nativity Fast, even more easily.",asF:["📖 Works offline","⚡ Faster","🆓 Free"],asGo:"Download on the App Store",asL:"Not now, continue in browser",asX:"Close"
  }
 };
 var lang="ar";
@@ -492,9 +531,19 @@ var renderInstModal=function(){},closeInstModal=function(){};
  xBtn.onclick=function(){box.classList.remove("show")};
  mx.onclick=closeInstModal;
  modal.onclick=function(e){if(e.target===modal)closeInstModal()};
- openModal();
+ if(!isIOS)openModal();
 })();
 applyLang();render();renderInstModal();
+var asM=$("as-m");
+function renderAs(){var t=T[lang];$("as-bd").textContent=t.asBd;$("as-t").textContent=t.asT;$("as-p").textContent=t.asP;$("as-f").innerHTML=t.asF.map(function(f){return "<li>"+f+"</li>"}).join("");$("as-img").alt=t.asGo;$("as-img").src=lang=="en"?"app-store-badge-en.svg":"app-store-badge-ar.svg";$("as-l").textContent=t.asL;$("as-x").setAttribute("aria-label",t.asX)}
+function openAs(){renderAs();asM.classList.add("open");document.body.classList.add("noscroll");setTimeout(function(){$("as-c").focus({preventScroll:true})},50)}
+function closeAs(){asM.classList.remove("open");if(!$("rdr").classList.contains("open")&&!$("inst-m").classList.contains("open"))document.body.classList.remove("noscroll")}
+$("as-x").onclick=closeAs;$("as-l").onclick=closeAs;$("as-go").addEventListener("click",closeAs);
+asM.onclick=function(e){if(e.target===asM)closeAs()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&asM.classList.contains("open"))closeAs()});
+$("lang-btn").addEventListener("click",renderAs);
+var asUA=navigator.userAgent||"";
+if(/iPad|iPhone|iPod/.test(asUA)||(/Macintosh/.test(asUA)&&navigator.maxTouchPoints>1))openAs();
 if("serviceWorker" in navigator&&(location.protocol=="https:"||location.hostname=="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
